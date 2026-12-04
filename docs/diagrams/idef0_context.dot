@@ -1,0 +1,291 @@
+digraph IDEF0_A0 {
+    // IDEF0 Context Diagram (Level A-0) for Electronic Queue Management System
+    // GraphViz DOT with orthogonal edges (splines=ortho)
+    
+    // Global graph settings for IDEF0 compliance
+    graph [
+        rankdir=LR
+        splines=ortho
+        nodesep=0.8
+        ranksep=1.2
+        fontname="DejaVu Sans"
+        fontsize=14
+        label="IDEF0 Context Diagram (Level A-0)\nСистема: Программа управления очередью клиентов в учреждении"
+        labelloc="t"
+        labeljust="c"
+        fontsize=18
+        fontcolor="#333333"
+        bgcolor="white"
+        margin=0.5
+    ]
+    
+    // Node defaults
+    node [
+        fontname="DejaVu Sans"
+        fontsize=11
+        shape=box
+        style="filled,rounded"
+        rounded=false
+        margin="0.15,0.1"
+        penwidth=1.5
+    ]
+    
+    // Edge defaults for orthogonal routing
+    edge [
+        fontname="DejaVu Sans"
+        fontsize=10
+        fontcolor="#333333"
+        color="#333333"
+        penwidth=1.5
+        arrowsize=0.8
+        arrowhead=normal
+        dir=forward
+        decorate=false
+    ]
+    
+    // ============================================================
+    // NODES: INPUTS (Left) - Yellow/Amber tint
+    // ============================================================
+    input1 [
+        label="Посетители\n(обращения клиентов)"
+        fillcolor="#FFF8E1"
+        color="#F57F17"
+        shape=box
+        width=2.2
+        height=1.0
+    ]
+    
+    input2 [
+        label="Данные предварительной записи\n(коды брони)"
+        fillcolor="#FFF8E1"
+        color="#F57F17"
+        shape=box
+        width=2.2
+        height=1.0
+    ]
+    
+    // ============================================================
+    // NODES: CONTROLS (Top) - Green tint
+    // ============================================================
+    control1 [
+        label="Регламент обслуживания\nи расписание работы"
+        fillcolor="#E8F5E9"
+        color="#2E7D32"
+        shape=box
+        width=2.4
+        height=1.0
+    ]
+    
+    control2 [
+        label="Приоритеты услуг\nи правила маршрутизации"
+        fillcolor="#E8F5E9"
+        color="#2E7D32"
+        shape=box
+        width=2.4
+        height=1.0
+    ]
+    
+    control3 [
+        label="Параметры конфигурации окон\nи справочник услуг"
+        fillcolor="#E8F5E9"
+        color="#2E7D32"
+        shape=box
+        width=2.4
+        height=1.0
+    ]
+    
+    // ============================================================
+    // NODES: MECHANISMS (Bottom) - Blue tint
+    // ============================================================
+    mech1 [
+        label="Программная система\n(Ktor, Kafka, PostgreSQL, Web UI)"
+        fillcolor="#E3F2FD"
+        color="#1565C0"
+        shape=box
+        width=2.6
+        height=1.0
+    ]
+    
+    mech2 [
+        label="Операторы окон\nобслуживания"
+        fillcolor="#E3F2FD"
+        color="#1565C0"
+        shape=box
+        width=2.0
+        height=1.0
+    ]
+    
+    mech3 [
+        label="Сенсорный терминал\nи информационное табло"
+        fillcolor="#E3F2FD"
+        color="#1565C0"
+        shape=box
+        width=2.2
+        height=1.0
+    ]
+    
+    // ============================================================
+    // NODE: CENTRAL ACTIVITY A0
+    // ============================================================
+    A0 [
+        label="Управление очередью\nклиентов в учреждении\n\nA0"
+        fillcolor="#FFFFFF"
+        color="#000000"
+        penwidth=2.5
+        shape=box
+        width=3.0
+        height=1.8
+        style="filled"
+    ]
+    
+    // ============================================================
+    // NODES: OUTPUTS (Right) - Red/Pink tint
+    // ============================================================
+    output1 [
+        label="Обслуженные клиенты"
+        fillcolor="#FCE4EC"
+        color="#C62828"
+        shape=box
+        width=2.0
+        height=1.0
+    ]
+    
+    output2 [
+        label="Электронные талоны\nи уведомления на табло"
+        fillcolor="#FCE4EC"
+        color="#C62828"
+        shape=box
+        width=2.2
+        height=1.0
+    ]
+    
+    output3 [
+        label="Журнал событий, архив\nи статистика обслуживания"
+        fillcolor="#FCE4EC"
+        color="#C62828"
+        shape=box
+        width=2.4
+        height=1.0
+    ]
+    
+    // ============================================================
+    // INVISIBLE NODES FOR LAYOUT CONTROL (rank constraints)
+    // ============================================================
+    // Left rank (inputs)
+    {rank=same; input1; input2}
+    // Top rank (controls)
+    {rank=same; control1; control2; control3}
+    // Bottom rank (mechanisms)
+    {rank=same; mech1; mech2; mech3}
+    // Right rank (outputs)
+    {rank=same; output1; output2; output3}
+    // Center rank (A0 alone)
+    {rank=same; A0}
+    
+    // ============================================================
+    // EDGES: IDEF0 ARROWS with orthogonal routing
+    // ============================================================
+    
+    // INPUTS -> A0 (from LEFT, entering left side of A0)
+    input1 -> A0 [
+        label="Посетители"
+        labeldistance=2.0
+        labelangle=0
+        headport=w
+        tailport=e
+        weight=10
+    ]
+    
+    input2 -> A0 [
+        label="Данные брони"
+        labeldistance=2.0
+        labelangle=0
+        headport=w
+        tailport=e
+        weight=10
+    ]
+    
+    // CONTROLS -> A0 (from TOP, entering top side of A0)
+    control1 -> A0 [
+        label="Регламент и расписание"
+        labeldistance=2.5
+        labelangle=-90
+        headport=n
+        tailport=s
+        weight=10
+    ]
+    
+    control2 -> A0 [
+        label="Приоритеты и маршрутизация"
+        labeldistance=2.5
+        labelangle=-90
+        headport=n
+        tailport=s
+        weight=10
+    ]
+    
+    control3 -> A0 [
+        label="Конфигурация окон и услуг"
+        labeldistance=2.5
+        labelangle=-90
+        headport=n
+        tailport=s
+        weight=10
+    ]
+    
+    // MECHANISMS -> A0 (from BOTTOM, entering bottom side of A0)
+    mech1 -> A0 [
+        label="Программная система"
+        labeldistance=2.5
+        labelangle=90
+        headport=s
+        tailport=n
+        weight=10
+    ]
+    
+    mech2 -> A0 [
+        label="Операторы окон"
+        labeldistance=2.5
+        labelangle=90
+        headport=s
+        tailport=n
+        weight=10
+    ]
+    
+    mech3 -> A0 [
+        label="Терминал и табло"
+        labeldistance=2.5
+        labelangle=90
+        headport=s
+        tailport=n
+        weight=10
+    ]
+    
+    // A0 -> OUTPUTS (to RIGHT, exiting right side of A0)
+    A0 -> output1 [
+        label="Обслуженные клиенты"
+        labeldistance=2.0
+        labelangle=0
+        headport=w
+        tailport=e
+        weight=10
+    ]
+    
+    A0 -> output2 [
+        label="Талоны и уведомления"
+        labeldistance=2.0
+        labelangle=0
+        headport=w
+        tailport=e
+        weight=10
+    ]
+    
+    A0 -> output3 [
+        label="Журнал и статистика"
+        labeldistance=2.0
+        labelangle=0
+        headport=w
+        tailport=e
+        weight=10
+    ]
+}

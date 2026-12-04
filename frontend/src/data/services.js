@@ -1,0 +1,88 @@
+export const SERVICES = [
+  {
+    code: 'DEPOSITS',
+    title: 'Вклады и металлические счета',
+    short: 'Вклады',
+    description: 'Открытие и ведение вкладов, металлические счета',
+    avgMinutes: 8,
+    icon: 'PiggyBank',
+  },
+  {
+    code: 'CREDITS',
+    title: 'Кредиты',
+    short: 'Кредиты',
+    description: 'Потребительские, автокредиты, кредитные линии',
+    avgMinutes: 12,
+    icon: 'HandCoins',
+  },
+  {
+    code: 'CARDS',
+    title: 'Банковские и кредитные карты',
+    short: 'Карты',
+    description: 'Выпуск и обслуживание карт, перевыпуск',
+    avgMinutes: 10,
+    icon: 'CreditCard',
+  },
+  {
+    code: 'MORTGAGE',
+    title: 'Ипотека',
+    short: 'Ипотека',
+    description: 'Ипотечное кредитование, консультации',
+    avgMinutes: 20,
+    icon: 'Home',
+  },
+  {
+    code: 'SAFE_BOXES',
+    title: 'Индивидуальные сейфы',
+    short: 'Сейфы',
+    description: 'Аренда сейфовых ячеек, доступ',
+    avgMinutes: 15,
+    icon: 'Lock',
+  },
+  {
+    code: 'PAYMENTS',
+    title: 'Платежи',
+    short: 'Платежи',
+    description: 'Коммунальные, налоговые, произвольные платежи',
+    avgMinutes: 7,
+    icon: 'QrCode',
+  },
+  {
+    code: 'CASH',
+    title: 'Приём и выдача наличных / пенсия',
+    short: 'Наличные',
+    description: 'Кассовые операции, выдача пенсий',
+    avgMinutes: 9,
+    icon: 'Banknote',
+  },
+  {
+    code: 'TRANSFERS',
+    title: 'Денежные переводы',
+    short: 'Переводы',
+    description: 'Переводы внутри банка и наружу',
+    avgMinutes: 8,
+    icon: 'ArrowLeftRight',
+  },
+  {
+    code: 'EXCHANGE',
+    title: 'Валютно-обменные операции',
+    short: 'Обмен валюты',
+    description: 'Покупка и продажа валюты',
+    avgMinutes: 6,
+    icon: 'RefreshCcw',
+  },
+]
+
+export const serviceByCode = Object.fromEntries(SERVICES.map((s) => [s.code, s]))
+
+export const SERVICE_LETTER = {
+  DEPOSITS: 'A',
+  CREDITS: 'B',
+  CARDS: 'C',
+  MORTGAGE: 'D',
+  SAFE_BOXES: 'E',
+  PAYMENTS: 'F',
+  CASH: 'G',
+  TRANSFERS: 'H',
+  EXCHANGE: 'I',
+}

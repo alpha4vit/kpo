@@ -1,0 +1,50 @@
+name: Render IDEF0 Diagrams
+
+on:
+  push:
+    paths:
+      - 'docs/diagrams/idef0_context.puml'
+      - 'docs/diagrams/idef0_context.dot'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PlantUML & GraphViz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz default-jre
+          wget -q https://github.com/plantuml/plantuml/releases/download/v1.2024.6/plantuml-1.2024.6.jar -O /tmp/plantuml.jar
+
+      - name: Render PlantUML (PNG + SVG)
+        run: |
+          cd docs/diagrams
+          java -jar /tmp/plantuml.jar -tpng -dpi 300 idef0_context.puml
+          java -jar /tmp/plantuml.jar -tsvg idef0_context.puml
+
+      - name: Render GraphViz DOT (PNG + SVG) as backup
+        run: |
+          cd docs/diagrams
+          dot -Tpng -Gdpi=300 idef0_context.dot -o idef0_context_dot.png
+          dot -Tsvg idef0_context.dot -o idef0_context_dot.svg
+
+      - name: Verify outputs
+        run: |
+          ls -la docs/diagrams/*.png docs/diagrams/*.svg
+          file docs/diagrams/idef0_context.png
+          file docs/diagrams/idef0_context.svg
+
+      - name: Commit rendered diagrams
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore(diagrams): render IDEF0 A-0 context diagram"
+          file_pattern: docs/diagrams/*.png docs/diagrams/*.svg
+          commit_user_name: github-actions[bot]
+          commit_user_email: github-actions[bot]@users.noreply.github.com

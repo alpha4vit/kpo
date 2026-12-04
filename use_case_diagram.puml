@@ -1,0 +1,119 @@
+@startuml
+' UML Use Case Diagram — Electronic Queue Management System
+' Compact tree-like layout, strict academic style
+
+left to right direction
+
+' ============================================================
+' STYLING — strict academic style
+' ============================================================
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam nodesep 12
+skinparam ranksep 45
+
+skinparam actor {
+    BackgroundColor white
+    BorderColor black
+    BorderThickness 1.5
+}
+
+skinparam usecase {
+    BackgroundColor white
+    BorderColor black
+    BorderThickness 1.5
+    RoundCorner 15
+}
+
+skinparam arrow {
+    Color black
+    Thickness 1.2
+    FontSize 11
+}
+
+' ============================================================
+' ACTORS
+' ============================================================
+actor "Клиент" as Client
+actor "Оператор" as Operator
+actor "Администратор" as Admin
+
+' ============================================================
+' USE CASES — CLIENT TREE
+' ============================================================
+usecase "Выбрать услугу" as UC_SelectService
+usecase "Зарегистрироваться в очереди" as UC_Register
+usecase "Отслеживать статус талона" as UC_TrackStatus
+usecase "Отменить талон" as UC_CancelTicket
+
+usecase "Сгенерировать номер талона" as INC_GenerateTicket
+
+' ============================================================
+' USE CASES — OPERATOR TREE
+' ============================================================
+usecase "Авторизоваться и выбрать окно" as UC_OpAuth
+usecase "Открыть смену" as UC_OpenShift
+usecase "Уйти на перерыв" as UC_Break
+usecase "Закрыть смену" as UC_CloseShift
+
+usecase "Вызвать следующего клиента" as UC_CallNext
+usecase "Отметить неявку клиента" as EXT_NoShow
+usecase "Обслужить клиента" as UC_ServeClient
+usecase "Завершить обслуживание" as UC_CompleteService
+usecase "Завершить с ошибкой" as EXT_CompleteError
+
+' ============================================================
+' USE CASES — ADMIN TREE
+' ============================================================
+usecase "Авторизоваться как администратор" as UC_AdminAuth
+usecase "Отслеживать очередь и метрики" as UC_Monitor
+usecase "Просматривать состояние окон" as UC_ViewWindows
+usecase "Просматривать ленту событий" as UC_ViewEvents
+usecase "Просматривать журналы" as UC_ViewLogs
+
+' ============================================================
+' ACTOR -> ROOT USE CASES (solid lines without arrowheads)
+' ============================================================
+Client -- UC_SelectService
+Client -- UC_TrackStatus
+
+Operator -- UC_OpAuth
+Operator -- UC_CallNext
+
+Admin -- UC_AdminAuth
+
+' ============================================================
+' CLIENT TREE — INCLUDE / EXTEND
+' ============================================================
+UC_SelectService --> UC_Register
+
+UC_Register ..> INC_GenerateTicket : <<include>>
+
+UC_TrackStatus <.. UC_CancelTicket : <<extend>>
+
+' ============================================================
+' OPERATOR TREE — INCLUDE / EXTEND
+' ============================================================
+UC_OpAuth --> UC_OpenShift
+
+UC_OpenShift <.. UC_Break : <<extend>>
+UC_OpenShift <.. UC_CloseShift : <<extend>>
+
+UC_CallNext <.. EXT_NoShow : <<extend>>
+UC_CallNext ..> UC_ServeClient : <<include>>
+
+UC_ServeClient ..> UC_CompleteService : <<include>>
+UC_ServeClient <.. EXT_CompleteError : <<extend>>
+
+' ============================================================
+' ADMIN TREE — INCLUDE / EXTEND
+' ============================================================
+UC_AdminAuth --> UC_Monitor
+
+UC_Monitor ..> UC_ViewWindows : <<include>>
+UC_Monitor ..> UC_ViewEvents : <<include>>
+UC_Monitor ..> UC_ViewLogs : <<include>>
+
+@enduml

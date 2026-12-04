@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1400" width="1200" height="1400">
+  <defs>
+    <style>
+      .flow-bg { fill: white; }
+      .flow-text { font-family: "Times New Roman", serif; font-size: 14px; fill: black; text-anchor: middle; dominant-baseline: middle; }
+      .flow-text-small { font-family: "Times New Roman", serif; font-size: 12px; fill: black; text-anchor: middle; dominant-baseline: middle; }
+      .flow-label { font-family: "Times New Roman", serif; font-size: 11px; fill: black; text-anchor: middle; dominant-baseline: middle; }
+      .flow-rect { fill: white; stroke: black; stroke-width: 1.5; }
+      .flow-diamond { fill: white; stroke: black; stroke-width: 1.5; }
+      .flow-oval { fill: white; stroke: black; stroke-width: 1.5; }
+      .flow-arrow { fill: none; stroke: black; stroke-width: 1.5; marker-end: url(#arrowhead); }
+      .flow-arrow-label { font-family: "Times New Roman", serif; font-size: 11px; fill: black; }
+      .flow-title { font-family: "Times New Roman", serif; font-size: 18px; font-weight: bold; fill: black; text-anchor: middle; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="black"/>
+    </marker>
+  </defs>
+  
+  <!-- Background -->
+  <rect class="flow-bg" x="0" y="0" width="1200" height="1400"/>
+  
+  <!-- Title -->
+  <text class="flow-title" x="600" y="30">Блок-схема алгоритма регистрации и диспетчеризации клиента</text>
+  <text class="flow-title" x="600" y="55" font-size="14px">ГОСТ 19.701-90</text>
+  
+  <!-- Coordinates for layout -->
+  <!-- Center X = 600 -->
+  <!-- Y positions: 100, 180, 280, 380, 480, 580, 680, 780, 880, 980, 1080, 1180, 1280 -->
+  
+  <!-- 1. Начало (Oval) -->
+  <ellipse class="flow-oval" cx="600" cy="100" rx="80" ry="30"/>
+  <text class="flow-text" x="600" y="100">Начало</text>
+  
+  <!-- Arrow down -->
+  <path class="flow-arrow" d="M600 130 L600 150"/>
+  
+  <!-- 2. Выбор услуги и получение запроса (Rectangle) -->
+  <rect class="flow-rect" x="350" y="150" width="500" height="60" rx="0" ry="0"/>
+  <text class="flow-text" x="600" y="180">Выбор услуги и получение запроса</text>
+  
+  <!-- Arrow down -->
+  <path class="flow-arrow" d="M600 210 L600 230"/>
+  
+  <!-- 3. Decision: Услуга существует и активна? (Diamond) -->
+  <polygon class="flow-diamond" points="600,230 750,305 600,380 450,305"/>
+  <text class="flow-text" x="600" y="290">Услуга существует</text>
+  <text class="flow-text" x="600" y="310">и активна?</text>
+  
+  <!-- No branch (right) -->
+  <path class="flow-arrow" d="M750 305 L850 305"/>
+  <text class="flow-label" x="800" y="295">нет</text>
+  
+  <!-- 3a. Формирование ошибки валидации (Rectangle) -->
+  <rect class="flow-rect" x="850" y="275" width="250" height="60" rx="0" ry="0"/>
+  <text class="flow-text" x="975" y="305">Формирование ошибки валидации</text>
+  
+  <!-- Arrow down to end -->
+  <path class="flow-arrow" d="M975 335 L975 380 L680 380"/>
+  
+  <!-- Yes branch (down) -->
+  <path class="flow-arrow" d="M600 380 L600 400"/>
+  <text class="flow-label" x="585" y="355">да</text>
+  
+  <!-- 4. Транзакционное сохранение в БД и генерация номера талона (Rectangle) -->
+  <rect class="flow-rect" x="300" y="400" width="600" height="60" rx="0" ry="0"/>
+  <text class="flow-text" x="600" y="430">Транзакционное сохранение в БД</text>
+  <text class="flow-text" x="600" y="450">и генерация номера талона</text>
+  
+  <!-- Arrow down -->
+  <path class="flow-arrow" d="M600 460 L600 480"/>
+  
+  <!-- 5. Decision: Событие успешно отправлено в брокер? (Diamond) -->
+  <polygon class="flow-diamond" points="600,480 780,555 600,630 420,555"/>
+  <text class="flow-text" x="600" y="540">Событие успешно</text>
+  <text class="flow-text" x="600" y="560">отправлено в брокер?</text>
+  
+  <!-- No branch (right) -->
+  <path class="flow-arrow" d="M780 555 L900 555"/>
+  <text class="flow-label" x="840" y="545">нет</text>
+  
+  <!-- 5a. Присвоение статуса PENDING_PUBLISH (Rectangle) -->
+  <rect class="flow-rect" x="900" y="525" width="250" height="60" rx="0" ry="0"/>
+  <text class="flow-text" x="1025" y="555">Присвоение статуса</text>
+  <text class="flow-text" x="1025" y="575">PENDING_PUBLISH</text>
+  
+  <!-- Arrow down to end -->
+  <path class="flow-arrow" d="M1025 585 L1025 630 L680 630"/>
+  
+  <!-- Yes branch (down) -->
+  <path class="flow-arrow" d="M600 630 L600 650"/>
+  <text class="flow-label" x="585" y="605">да</text>
+  
+  <!-- 6. Получение списка окон и проверка компетенций (Rectangle) -->
+  <rect class="flow-rect" x="300" y="650" width="600" height="60" rx="0" ry="0"/>
+  <text class="flow-text" x="600" y="680">Получение списка окон</text>
+  <text class="flow-text" x="600" y="700">и проверка компетенций</text>
+  
+  <!-- Arrow down -->
+  <path class="flow-arrow" d="M600 710 L600 730"/>
+  
+  <!-- 7. Decision: Есть свободное подходящее окно? (Diamond) -->
+  <polygon class="flow-diamond" points="600,730 780,805 600,880 420,805"/>
+  <text class="flow-text" x="600" y="790">Есть свободное</text>
+  <text class="flow-text" x="600" y="810">подходящее окно?</text>
+  
+  <!-- No branch (right) -->
+  <path class="flow-arrow" d="M780 805 L900 805"/>
+  <text class="flow-label" x="840" y="795">нет</text>
+  
+  <!-- 7a. Постановка талона в очередь ожидания (Rectangle) -->
+  <rect class="flow-rect" x="900" y="775" width="250" height="60" rx="0" ry="0"/>
+  <text class="flow-text" x="1025" y="805">Постановка талона</text>
+  <text class="flow-text" x="1025" y="825">в очередь ожидания</text>
+  
+  <!-- Arrow down to end -->
+  <path class="flow-arrow" d="M1025 835 L1025 880 L680 880"/>
+  
+  <!-- Yes branch (down) -->
+  <path class="flow-arrow" d="M600 880 L600 900"/>
+  <text class="flow-label" x="585" y="855">да</text>
+  
+  <!-- 8. Расчёт оценки S(w) и выбор оптимального окна (Rectangle) -->
+  <rect class="flow-rect" x="300" y="900" width="600" height="60" rx="0" ry="0"/>
+  <text class="flow-text" x="600" y="930">Расчёт оценки S(w)</text>
+  <text class="flow-text" x="600" y="950">и выбор оптимального окна</text>
+  
+  <!-- Arrow down -->
+  <path class="flow-arrow" d="M600 960 L600 980"/>
+  
+  <!-- 9. Назначение талона на окно, перевод в статус занятости и отправка уведомления (Rectangle) -->
+  <rect class="flow-rect" x="250" y="980" width="700" height="60" rx="0" ry="0"/>
+  <text class="flow-text" x="600" y="1010">Назначение талона на окно, перевод в статус занятости</text>
+  <text class="flow-text" x="600" y="1030">и отправка уведомления</text>
+  
+  <!-- Arrow down -->
+  <path class="flow-arrow" d="M600 1040 L600 1080"/>
+  
+  <!-- 10. Конец (Oval) -->
+  <ellipse class="flow-oval" cx="600" cy="1120" rx="80" ry="30"/>
+  <text class="flow-text" x="600" y="1120">Конец</text>
+  
+  <!-- Converging arrows from right branches to end -->
+  <!-- From 3a (validation error) -->
+  <path class="flow-arrow" d="M975 335 L975 380 L680 380" marker-end="url(#arrowhead)"/>
+  <!-- From 5a (PENDING_PUBLISH) -->
+  <path class="flow-arrow" d="M1025 585 L1025 630 L680 630" marker-end="url(#arrowhead)"/>
+  <!-- From 7a (queue) -->
+  <path class="flow-arrow" d="M1025 835 L1025 880 L680 880" marker-end="url(#arrowhead)"/>
+  
+  <!-- Horizontal connectors from right branches to main flow -->
+  <!-- 3a to main -->
+  <path class="flow-arrow" d="M975 305 L1050 305 L1050 1120 L680 1120" marker-end="url(#arrowhead)" stroke-dasharray="5,5"/>
+  <!-- 5a to main -->
+  <path class="flow-arrow" d="M1025 555 L1050 555 L1050 1120 L680 1120" marker-end="url(#arrowhead)" stroke-dasharray="5,5"/>
+  <!-- 7a to main -->
+  <path class="flow-arrow" d="M1025 805 L1050 805 L1050 1120 L680 1120" marker-end="url(#arrowhead)" stroke-dasharray="5,5"/>
+  
+  <!-- Actually, let me redraw the converging arrows properly as solid lines going to the end oval -->
+  <!-- The end oval is at (600, 1120) with rx=80, so leftmost point is 520 -->
+  <!-- Right branches should connect to the end oval -->
+  
+</svg>

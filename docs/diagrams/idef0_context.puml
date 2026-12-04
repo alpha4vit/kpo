@@ -1,0 +1,135 @@
+@startuml
+' IDEF0 Context Diagram (Level A-0) for Electronic Queue Management System
+' Generated with PlantUML - uses orthogonal layout via GraphViz dot
+
+' Global settings for IDEF0 compliance
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam nodesep 60
+skinparam ranksep 80
+skinparam linetype ortho
+
+' Hide default PlantUML artifacts
+hide footbox
+hide legend
+
+' ============================================================
+' ENTITY DEFINITIONS (using rectangle nodes for arrows)
+' ============================================================
+
+' --- INPUTS (Left side) ---
+rectangle "Посетители\n(обращения клиентов)" as input1 <<input>> #FFF8E1
+rectangle "Данные предварительной записи\n(коды брони)" as input2 <<input>> #FFF8E1
+
+' --- CONTROLS (Top side) ---
+rectangle "Регламент обслуживания\nи расписание работы" as control1 <<control>> #E8F5E9
+rectangle "Приоритеты услуг\nи правила маршрутизации" as control2 <<control>> #E8F5E9
+rectangle "Параметры конфигурации окон\nи справочник услуг" as control3 <<control>> #E8F5E9
+
+' --- MECHANISMS (Bottom side) ---
+rectangle "Программная система\n(Ktor, Kafka, PostgreSQL, Web UI)" as mech1 <<mechanism>> #E3F2FD
+rectangle "Операторы окон\nобслуживания" as mech2 <<mechanism>> #E3F2FD
+rectangle "Сенсорный терминал\nи информационное табло" as mech3 <<mechanism>> #E3F2FD
+
+' --- OUTPUTS (Right side) ---
+rectangle "Обслуженные клиенты" as output1 <<output>> #FCE4EC
+rectangle "Электронные талоны\nи уведомления на табло" as output2 <<output>> #FCE4EC
+rectangle "Журнал событий, архив\nи статистика обслуживания" as output3 <<output>> #FCE4EC
+
+' ============================================================
+' CENTRAL ACTIVITY BOX A0
+' ============================================================
+rectangle "Управление очередью\nклиентов в учреждении\n\nA0" as A0 <<activity>> #FFFFFF
+
+' ============================================================
+' IDEF0 ARROWS (orthogonal connections)
+' ============================================================
+
+' INPUTS -> A0 (from LEFT)
+input1 -right-> A0 : Посетители
+input2 -right-> A0 : Данные брони
+
+' CONTROLS -> A0 (from TOP)
+control1 -down-> A0 : Регламент и расписание
+control2 -down-> A0 : Приоритеты и маршрутизация
+control3 -down-> A0 : Конфигурация окон и услуг
+
+' MECHANISMS -> A0 (from BOTTOM)
+mech1 -up-> A0 : Программная система
+mech2 -up-> A0 : Операторы окон
+mech3 -up-> A0 : Терминал и табло
+
+' A0 -> OUTPUTS (to RIGHT)
+A0 -right-> output1 : Обслуженные клиенты
+A0 -right-> output2 : Талоны и уведомления
+A0 -right-> output3 : Журнал и статистика
+
+' ============================================================
+' STYLING FOR IDEF0 COMPLIANCE
+' ============================================================
+
+' Arrow styling
+skinparam ArrowThickness 1.5
+skinparam ArrowColor #333333
+
+' Node styling for IDEF0 roles
+skinparam rectangle<<input>> {
+    BackgroundColor #FFF8E1
+    BorderColor #F57F17
+    BorderThickness 1.5
+    RoundCorner 0
+    Shadowing false
+}
+
+skinparam rectangle<<control>> {
+    BackgroundColor #E8F5E9
+    BorderColor #2E7D32
+    BorderThickness 1.5
+    RoundCorner 0
+    Shadowing false
+}
+
+skinparam rectangle<<mechanism>> {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    BorderThickness 1.5
+    RoundCorner 0
+    Shadowing false
+}
+
+skinparam rectangle<<output>> {
+    BackgroundColor #FCE4EC
+    BorderColor #C62828
+    BorderThickness 1.5
+    RoundCorner 0
+    Shadowing false
+}
+
+skinparam rectangle<<activity>> {
+    BackgroundColor #FFFFFF
+    BorderColor #000000
+    BorderThickness 2
+    RoundCorner 0
+    Shadowing false
+}
+
+' Layout hints for orthogonal flow - use rank constraints via hidden edges
+' Group inputs on same rank (left)
+input1 -[hidden]- input2
+
+' Group controls on same rank (top)
+control1 -[hidden]- control2
+control2 -[hidden]- control3
+
+' Group mechanisms on same rank (bottom)
+mech1 -[hidden]- mech2
+mech2 -[hidden]- mech3
+
+' Group outputs on same rank (right)
+output1 -[hidden]- output2
+output2 -[hidden]- output3
+
+' Title
+title **IDEF0 Context Diagram (Level A-0)**\n**Система: Программа управления очередью клиентов в учреждении**\n\n
+
+@enduml

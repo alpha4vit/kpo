@@ -1,0 +1,19 @@
+.aider*
+
+# Dependencies & Build
+node_modules/
+.next/
+dist/
+build/
+.gradle/
+target/
+*.class
+
+# IDE & OS
+.idea/
+.DS_Store
+
+# Aider & Temp docs
+.aider*
+temp_section.md
+*.docx

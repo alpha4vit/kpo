@@ -1,0 +1,85 @@
+@startuml
+' Structural 3-Tier Architecture Diagram — Electronic Queue Management System
+' Strict academic style for coursework explanatory note
+
+left to right direction
+
+' ============================================================
+' STYLING — strict academic style
+' ============================================================
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam nodesep 50
+skinparam ranksep 20
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    BorderThickness 1.5
+    RoundCorner 0
+    AttributeFontSize 12
+    AttributeFontColor black
+    AttributeFontStyle plain
+}
+
+skinparam arrow {
+    Color black
+    Thickness 1.2
+    FontSize 11
+}
+
+hide circle
+hide stereotypes
+
+' ============================================================
+' TIER 1: CLIENT TIER
+' ============================================================
+class "Клиентский уровень" as ClientTier {
+    --
+    • Выбор услуги и регистрация
+    • Просмотр статуса талона
+    • Отображение электронного табло
+    • Управление окном и приемом
+    • Мониторинг очереди и метрик
+    --
+    TypeScript, React, Tailwind CSS, WebSocket
+}
+
+' ============================================================
+' TIER 2: PROCESSING TIER
+' ============================================================
+class "Уровень обработки данных" as ProcessingTier {
+    --
+    • Валидация обращений
+    • Генерация номеров талонов
+    • Событийная маршрутизация
+    • Балансировка нагрузки окон
+    • Рассылка обновлений
+    • Журналирование и телеметрия
+    --
+    Kotlin, Ktor, jOOQ, Apache Kafka
+}
+
+' ============================================================
+' TIER 3: DATA TIER
+' ============================================================
+class "Уровень хранения данных" as DataTier {
+    --
+    • Справочник услуг
+    • Окна и компетенции
+    • Реестр обращений
+    • События очереди
+    • Журнал обслуживания
+    --
+    СУБД PostgreSQL
+}
+
+' ============================================================
+' INTER-TIER CONNECTIONS
+' ============================================================
+ClientTier <---> ProcessingTier : запросы / результаты\n(HTTP REST / WebSocket)
+ProcessingTier <---> DataTier : чтение / запись\n(SQL / транзакции)
+
+@enduml

@@ -1,0 +1,82 @@
+@startuml
+' Блок-схема алгоритма регистрации и диспетчеризации клиента
+' ГОСТ 19.701-90, классический синтаксис PlantUML
+
+' ============================================================
+' STYLING — strict GOST style
+' ============================================================
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 12
+
+' ГОСТ: прямоугольники действий — острые углы
+skinparam RoundCorner 0
+
+' ГОСТ: ромбы условий — классические острые ромбы
+skinparam ConditionEndStyle diamond
+
+skinparam activity {
+    BackgroundColor white
+    BorderColor black
+    BorderThickness 1.5
+    RoundCorner 0
+    FontSize 12
+    FontName "Times New Roman"
+}
+
+skinparam decision {
+    BackgroundColor white
+    BorderColor black
+    BorderThickness 1.5
+    FontSize 12
+    FontName "Times New Roman"
+}
+
+skinparam arrow {
+    Color black
+    Thickness 1.2
+    FontSize 11
+    FontName "Times New Roman"
+}
+
+' Терминаторы — скруглённые (визуально отличаются от действий)
+skinparam terminator {
+    BackgroundColor white
+    BorderColor black
+    BorderThickness 1.5
+    FontSize 12
+    FontName "Times New Roman"
+    RoundCorner 25
+}
+
+' ============================================================
+' ALGORITHM FLOW — классический синтаксис
+' ============================================================
+
+"Начало" --> "Выбор услуги\nи получение запроса"
+
+if "Услуга существует\nи активна?" then
+    --> [да] "Транзакционное сохранение в БД\nи генерация номера талона"
+    
+    if "Событие успешно\nотправлено в брокер?" then
+        --> [да] "Получение списка окон\nи проверка компетенций"
+        
+        if "Есть свободное\nподходящее окно?" then
+            --> [да] "Расчёт оценки S(w)\nи выбор оптимального окна"
+            --> "Назначение талона на окно,\nперевод в статус занятости\nи отправка уведомления"
+            --> "Конец"
+        else
+            --> [нет] "Постановка талона\nв очередь ожидания"
+            --> "Конец"
+        endif
+    else
+        --> [нет] "Присвоение статуса\nPENDING_PUBLISH"
+        --> "Конец"
+    endif
+else
+    --> [нет] "Формирование ошибки\nвалидации"
+    --> "Конец"
+endif
+
+@enduml
